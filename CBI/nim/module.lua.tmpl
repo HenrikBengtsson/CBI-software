@@ -1,0 +1,19 @@
+help([[
+nim: The Nim Programming Language
+]])
+
+local name = myModuleName()
+local version = myModuleVersion()
+whatis("Version: " .. version)
+whatis("Keywords: programming, language, compiler")
+whatis("URL: https://nim-lang.org/, https://nim-lang.org/documentation.html (documentation), https://github.com/nim-lang/Nim/tree/devel/changelogs (changelog), https://github.com/nim-lang/Nim (source code)")
+whatis([[
+Description: Nim is a statically typed, compiled, systems programming language that compiles to C, C++, and JavaScript. It combines a Python-like syntax with the efficiency of C. This module also provides the 'nimble' package manager, and tools such as 'nimsuggest', 'nimpretty', 'nimgrep', and 'atlas'. The C header 'nimbase.h' is in the 'lib/' folder of the installation.
+License: MIT
+Examples: `nim --version`, `nim c -r hello.nim`, and `nimble --version`.
+]])
+
+local root = os.getenv("SOFTWARE_ROOT_CBI")
+local home = pathJoin(root, name .. "-" .. version)
+
+prepend_path("PATH", pathJoin(home, "bin"))

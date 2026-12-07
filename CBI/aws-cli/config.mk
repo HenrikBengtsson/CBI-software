@@ -1,5 +1,5 @@
 NAME=aws-cli
-VERSION=1.46.1
+VERSION=1.46.3
 DOWNLOAD=false
 CONFIG=false
 BUILD=false

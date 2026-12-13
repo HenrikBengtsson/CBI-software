@@ -1,5 +1,5 @@
 NAME=pandoc
-VERSION=3.12.1
+VERSION=3.14
 DOWNLOAD_TARGET_FILE=bin/pandoc
 CONFIG=false
 BUILD=false

@@ -1,0 +1,31 @@
+help([[
+OpenSSH: Secure Shell client tools, e.g. ssh, scp, sftp, and ssh-keygen
+
+Note: Loading this module replaces the system's ssh, scp, sftp, etc.
+These tools use your ~/.ssh/ settings and the system's known hosts in
+/etc/ssh/, but not other system-wide settings.  Kerberos (GSSAPI) and
+host-based authentication are not supported.
+]])
+
+local name = myModuleName()
+local version = myModuleVersion()
+whatis("Version: " .. version)
+whatis("Keywords: network, security, utility, cli")
+whatis("URL: https://www.openssh.org/, https://www.openssh.org/manual.html (documentation), https://www.openssh.org/releasenotes.html (changelog), https://github.com/openssh/openssh-portable (source code)")
+whatis([[
+Description: A recent version of the OpenSSH client tools. For example, `ssh-keygen -Y sign` signs files and Git commits using SSH keys, which requires a newer version than what comes with Rocky 8. The SSH server is not included.
+Examples: `ssh -V`, `ssh-keygen -Y sign -f ~/.ssh/id_ed25519 -n file <file>`, and `git config --global gpg.format ssh`.
+License: BSD
+]])
+
+local root = os.getenv("SOFTWARE_ROOT_CBI")
+
+-- Specific to the Linux distribution?
+if string.match(myFileName(), "/_" .. os.getenv("CBI_LINUX") .. "/") then
+  root = pathJoin(root, "_" .. os.getenv("CBI_LINUX"))
+end
+
+local home = pathJoin(root, name .. "-" .. version)
+
+prepend_path("PATH", pathJoin(home, "bin"))
+prepend_path("MANPATH", pathJoin(home, "share", "man"))

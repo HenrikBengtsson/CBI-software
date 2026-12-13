@@ -1,0 +1,24 @@
+help([[
+gitlab-cli: GitLab's Official Command Line Tool
+]])
+
+local name = myModuleName()
+local version = myModuleVersion()
+whatis("Version: " .. version)
+whatis("Keywords: utility, cli, git, gitlab")
+whatis("URL: https://gitlab.com/gitlab-org/cli/, https://docs.gitlab.com/cli/ (documentation), https://gitlab.com/gitlab-org/cli/-/releases (changelog)")
+whatis([[
+Description: `glab` is GitLab on the command line. It brings merge requests, issues, CI/CD pipelines, and other GitLab concepts to the terminal next to where you are already working with `git` and your code. It works with GitLab.com as well as self-managed GitLab instances.
+Examples: `glab --version` and `glab help`. Setup: `glab auth login` (once). CLI query example: `glab issue list --repo=gitlab-org/cli`. CI/CD: `glab ci view` (in a Git clone of a GitLab project).
+License: MIT
+Warning: Only the most recent versions of this software will be kept.
+]])
+
+-- Local variables
+local root = os.getenv("SOFTWARE_ROOT_CBI")
+local home = pathJoin(root, name .. "-" .. version)
+
+prepend_path("PATH", pathJoin(home, "bin"))
+
+-- Don't nag about new versions; users cannot upgrade a shared installation
+setenv("GLAB_CHECK_UPDATE", "false")

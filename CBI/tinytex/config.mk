@@ -1,5 +1,5 @@
 NAME=tinytex
-VERSION=2026.10
+VERSION=2026.12.04
 DOWNLOAD_TARGET_FILE=bin/x86_64-linux/tlmgr
 CONFIG=false
 BUILD=false

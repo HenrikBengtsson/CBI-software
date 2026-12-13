@@ -1,5 +1,5 @@
 NAME=slackdump
-VERSION=4.4.3
+VERSION=4.6.0
 DOWNLOAD_TARGET_FILE=usr/bin/slackdump
 CONFIG=false
 BUILD=false

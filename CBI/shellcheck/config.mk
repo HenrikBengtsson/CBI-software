@@ -1,5 +1,5 @@
 NAME=shellcheck
-VERSION=0.11.0
+VERSION=0.12.0
 DOWNLOAD_TARGET_FILE=shellcheck
 CONFIG=false
 BUILD=false

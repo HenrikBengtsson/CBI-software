@@ -1,5 +1,5 @@
 NAME=nextflow
-VERSION=26.04.6
+VERSION=26.10.8
 DOWNLOAD_TARGET_FILE=bin/nextflow
 CONFIG=false
 BUILD=false

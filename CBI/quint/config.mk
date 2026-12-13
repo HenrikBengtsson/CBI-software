@@ -1,0 +1,7 @@
+NAME=quint
+VERSION=0.35.0
+DOWNLOAD_TARGET_FILE=bin/quint
+CONFIG=false
+BUILD=false
+INSTALL_TARGET_FILE=bin/quint
+RECENT_ONLY=true

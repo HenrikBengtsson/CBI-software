@@ -1,0 +1,22 @@
+help([[
+quint: A Specification Language for Modeling and Verifying Stateful Systems
+]])
+
+local name = myModuleName()
+local version = myModuleVersion()
+whatis("Version: " .. version)
+whatis("Keywords: programming, utility, formal verification, model checking")
+whatis("URL: https://quint.sh/, https://quint.sh/docs/getting-started (documentation), https://github.com/quint-co/quint/releases (changelog), https://github.com/quint-co/quint (source code)")
+whatis([[
+Description: Quint is an executable specification language, based on the Temporal Logic of Actions (TLA), for modeling, simulating, testing, and verifying stateful and concurrent systems. This is the command-line tool, not the Quint Studio desktop application.
+Examples: `quint --help`, `quint typecheck spec.qnt`, `quint run spec.qnt --invariant=inv`, and `quint verify spec.qnt --invariant=inv`.
+Note: On first use, `quint run` and `quint verify` download additional backends to `~/.quint/`, which requires internet access. `quint verify` also requires Java (JDK 21 or newer).
+License: Apache-2.0
+Warning: Only the most recent versions of this software will be kept.
+]])
+
+-- Local variables
+local root = os.getenv("SOFTWARE_ROOT_CBI")
+local home = pathJoin(root, name .. "-" .. version)
+
+prepend_path("PATH", pathJoin(home, "bin"))

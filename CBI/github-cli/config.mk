@@ -1,5 +1,5 @@
 NAME=github-cli
-VERSION=2.106.1
+VERSION=2.107.0
 DOWNLOAD_TARGET_FILE=bin/gh
 CONFIG=false
 BUILD=false

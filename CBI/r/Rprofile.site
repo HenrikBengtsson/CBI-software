@@ -3,7 +3,6 @@
 ## --------------------------------------------------------------------------
 ## Prefer cairo for bitmap devices when X11 is unavailable.
 ## --------------------------------------------------------------------------
-##
 ## R decides options(bitmapType) at startup and picks "Xlib" unless its
 ## stricter cairo check passes.  On a build configured with --with-x=no there
 ## is no X11, so png()/jpeg()/tiff() without an explicit type= cannot work,
@@ -20,3 +19,14 @@
 if (!capabilities("X11") && capabilities("cairo")) {
     options(bitmapType = "cairo")
 }
+
+
+## --------------------------------------------------------------------------
+## Open OnDemand RStudio Server
+## --------------------------------------------------------------------------
+if (Sys.getenv("RSTUDIO", "0") == "1") {
+  tryCatch({
+    library(siteconfig)
+  }, error = identity)
+}
+

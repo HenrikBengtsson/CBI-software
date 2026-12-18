@@ -1,5 +1,5 @@
 NAME=rust
-VERSION=1.99.0
+VERSION=1.100.1
 DOWNLOAD_TARGET_FILE=cargo/bin/cargo
 CONFIG=false
 BUILD=false

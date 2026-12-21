@@ -19,4 +19,5 @@ local root = os.getenv("SOFTWARE_ROOT_CBI")
 local home = pathJoin(root, name .. "-" .. version)
 
 prepend_path("PATH", home)
-prepend_path("LD_LIBRARY_PATH", pathJoin(home, "lib"))
+-- Do not add "lib" to LD_LIBRARY_PATH: the smolvm wrapper sets it for its own
+-- process, and the bundled libepoxy breaks GTK programs (e.g. spicy) otherwise.
